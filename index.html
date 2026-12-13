@@ -1,0 +1,1317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="SHAN STORE">
+<link rel="apple-touch-icon" sizes="180x180" href="shan-store-icon.png">
+<title>SHAN STORE ULTIMATE</title>
+<style>
+/* Base dark neon gaming theme tokens & responsive layout rules */
+*{box-sizing:border-box}
+body{margin:0;background:#080b19;color:white;font-family:Arial,sans-serif;overflow-x:hidden}
+header{padding:18px 22px;background:#111a35;border-bottom:1px solid #7255dc;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.logo{font-size:23px;font-weight:900;color:#b69aff;letter-spacing:2px}
+.sub{font-size:10px;color:#a3adcc;letter-spacing:2px;margin-top:4px}
+main{max-width:750px;margin:auto;padding:18px}
+.hero{padding:22px;background:linear-gradient(130deg,#211b50,#431c65);border:1px solid #7957d9;border-radius:17px;margin-bottom:20px}
+.hero h2{margin:10px 0}
+.hero p,.card p{color:#aeb9d4;font-size:12px;line-height:1.6}
+.status{color:#73ffbd;font-size:11px;font-weight:bold;letter-spacing:0.5px}
+.card{background:#121a31;border:1px solid #303d65;border-radius:14px;padding:16px;margin-bottom:13px}
+.card h4{font-size:13px;margin:0 0 8px}
+h3{font-size:14px;letter-spacing:1px}
+input,select{width:100%;padding:13px;margin:8px 0;background:#080f25;color:white;border:1px solid #7255dc;border-radius:9px;font-size:14px}
+input:focus,select:focus{outline:none;border-color:#73ffbd}
+button{cursor:pointer;transition:.2s}
+button:active{transform:scale(0.98)}
+.action{width:100%;padding:13px;background:linear-gradient(90deg,#6745e8,#a34cff);color:white;border:0;border-radius:8px;font-weight:bold;margin-top:8px;letter-spacing:0.5px}
+.secondary{background:#263656}
+.danger{background:#8c2949}
+.success{background:#1b6b4d;color:#73ffbd;border:1px solid #73ffbd}
+.logout-btn{display:none;background:#8c2949;color:white;border:1px solid #ff6b95;padding:9px 14px;border-radius:8px;font-size:11px;font-weight:bold;letter-spacing:1px;white-space:nowrap}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.stat-box{background:#080f25;border:1px solid #303d65;border-radius:10px;padding:10px;text-align:center}
+.stat-num{font-size:18px;font-weight:900;color:#b69aff}
+.stat-label{font-size:9px;color:#9caaca;letter-spacing:1px;margin-top:3px}
+.switchrow{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.switch{width:48px;height:26px;background:#414960;border-radius:20px;position:relative;border:0;padding:0}
+.switch:after{content:"";width:20px;height:20px;background:white;border-radius:50%;position:absolute;top:3px;left:3px;transition:.2s}
+.switch.on{background:#7952ee}
+.switch.on:after{left:25px}
+.state{font-size:10px;color:#9caaca}
+.tip-box{display:none;margin-top:10px;padding:10px;background:#080f25;border-left:3px solid #73ffbd;border-radius:7px;font-size:11px;color:#c7d4f2;line-height:1.5}
+.tip-box.show{display:block}
+.check-row{display:flex;align-items:center;gap:10px;margin:10px 0;padding:11px 12px;background:#080f25;border:1px solid #303d65;border-radius:9px;font-size:12px;color:#d6e0f8;cursor:pointer}
+.check-row input[type="checkbox"]{width:18px;height:18px;margin:0;accent-color:#7952ee;cursor:pointer;flex-shrink:0}
+.keyrow{padding:12px;background:#080f25;border:1px solid #2b385c;border-radius:9px;margin-top:10px;font-size:12px}
+.key-header{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.key-code{font-family:monospace;font-size:14px;font-weight:bold;color:#b69aff;letter-spacing:1px;word-break:break-all}
+.badge{padding:3px 8px;border-radius:6px;font-size:10px;font-weight:bold;text-transform:uppercase}
+.badge.active{background:rgba(115,255,189,0.15);color:#73ffbd;border:1px solid #73ffbd}
+.badge.expired{background:rgba(255,193,7,0.15);color:#ffd166;border:1px solid #ffd166}
+.badge.revoked{background:rgba(255,82,119,0.15);color:#ff6b95;border:1px solid #ff6b95}
+.badge.locked{background:rgba(182,154,255,0.15);color:#b69aff;border:1px solid #b69aff}
+.key-actions{display:flex;gap:6px;margin-top:10px;flex-wrap:wrap}
+.mini-btn{padding:7px 11px;border-radius:6px;border:0;font-size:11px;font-weight:bold;color:white}
+.mini-btn:disabled{opacity:0.5;cursor:not-allowed}
+.tabs{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px;background:#080f25;padding:5px;border-radius:10px;border:1px solid #303d65}
+.tab-btn{padding:11px 8px;border:0;border-radius:7px;background:transparent;color:#9caaca;font-weight:bold;font-size:11px;letter-spacing:0.5px}
+.tab-btn.active{background:linear-gradient(90deg,#6745e8,#a34cff);color:white}
+.auth-box{max-width:450px;margin:20px auto}
+.hint-box{background:#080f25;border:1px dashed #7255dc;padding:10px;border-radius:8px;margin-top:12px;font-size:11px;color:#aeb9d4;text-align:center}
+.hint-box code{color:#73ffbd;font-weight:bold;cursor:pointer}
+.loading-banner{display:none;background:#121a31;border:1px solid #7255dc;border-radius:10px;padding:11px 14px;margin-bottom:14px;font-size:11px;color:#b69aff;text-align:center}
+.error-banner{display:none;background:rgba(140,41,73,0.35);border:1px solid #ff6b95;border-radius:10px;padding:11px 14px;margin-bottom:14px;font-size:11px;color:#ffd6e2;line-height:1.5}
+#dnsInfo{display:none;background:#1a2541;padding:13px;border-radius:10px;margin-top:10px}
+footer{text-align:center;padding:25px;color:#67718e;font-size:10px}
+.small{font-size:10px;color:#9caaca}
+.sensitivity{display:none;background:linear-gradient(120deg,#102d3a,#152744);border:1px solid #73ffbd;border-radius:12px;padding:15px;margin:12px 0}
+.sensitivity h4{color:#73ffbd;margin-bottom:6px}
+.sensitivity-row{display:flex;justify-content:space-between;padding:9px 5px;border-bottom:1px solid #34455c;font-size:12px}
+.sensitivity-row:last-child{border:0}
+.sensitivity-row b{color:#b69aff}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#1a2541;color:#73ffbd;border:1px solid #73ffbd;padding:12px 20px;border-radius:10px;font-size:12px;z-index:1000;display:none;white-space:pre-line;text-align:center;box-shadow:0 4px 15px rgba(0,0,0,0.6);max-width:90vw}
+@media(max-width:420px){main{padding:12px}.grid{gap:8px}.card{padding:12px}.logo{font-size:20px}}
+</style>
+</head>
+<body>
+<!-- Top Header Bar -->
+<header>
+ <div>
+  <div class="logo">SHAN STORE</div>
+  <div class="sub">ULTIMATE iOS FREE FIRE OPTIMIZER</div>
+ </div>
+ <button type="button" class="logout-btn" id="logoutBtn" onclick="logout()">LOGOUT ⏻</button>
+</header>
+
+<main>
+<!-- Global Sync Status & Fallback/Error Banners -->
+<div class="loading-banner" id="globalLoading">⏳ Firestore Cloud Sync...</div>
+<div class="error-banner" id="globalError"></div>
+
+<!-- 1. AUTHENTICATION SCREEN (LOGIN PORTAL) -->
+<section id="authSection" class="auth-box">
+ <div class="hero" style="text-align:center;margin-bottom:16px">
+  <div class="status" id="portalModeBadge">● FIRESTORE CLOUD ACCESS PORTAL</div>
+  <h2>SHAN STORE VIP</h2>
+  <p>Activate your cloud license key to unlock iOS optimizer tools, or sign in to the Admin Control Panel.</p>
+ </div>
+
+ <div class="card">
+  <div class="tabs">
+   <button type="button" class="tab-btn active" id="tabCustomer" onclick="switchAuthTab('customer')">🔑 CUSTOMER LOGIN</button>
+   <button type="button" class="tab-btn" id="tabAdmin" onclick="switchAuthTab('admin')">🛡️ ADMIN LOGIN</button>
+  </div>
+
+  <!-- CUSTOMER LOGIN FORM -->
+  <form id="customerLoginForm" onsubmit="loginCustomer(event)">
+   <h4>LICENSE KEY ACTIVATION</h4>
+   <input type="text" id="customerKeyInput" placeholder="SHAN-XXXX-XXXX-XXXX" autocomplete="off" style="text-transform:uppercase;font-family:monospace;letter-spacing:1px">
+   <button type="submit" class="action" id="customerLoginBtn">ACTIVATE &amp; LOGIN 🚀</button>
+  </form>
+
+  <!-- ADMIN LOGIN FORM -->
+  <form id="adminLoginForm" onsubmit="loginAdmin(event)" style="display:none">
+   <h4>ADMINISTRATOR ACCESS</h4>
+   <input type="password" id="adminPassInput" placeholder="Enter Admin Password">
+   <button type="submit" class="action" id="adminLoginBtn">ACCESS ADMIN PANEL 🛡️</button>
+  </form>
+ </div>
+</section>
+
+<!-- 2. ADMIN CONTROL PANEL -->
+<section id="adminSection" style="display:none">
+ <section class="hero" style="background:linear-gradient(130deg,#2a1647,#16274c);border-color:#b69aff">
+  <div class="status" id="adminSessionBadge">● FIRESTORE ADMIN SESSION ACTIVE</div>
+  <h2>ADMIN CONTROL PANEL</h2>
+  <p>Generate cloud VIP license keys, manage device locks &amp; expirations, and preview the customer dashboard.</p>
+  <button type="button" class="action secondary" style="border:1px solid #73ffbd;color:#73ffbd" onclick="toggleAdminPreview(true)">👁️ PREVIEW CUSTOMER DASHBOARD</button>
+ </section>
+
+ <!-- KEY GENERATOR CARD -->
+ <section class="card">
+  <h4>✨ KEY GENERATOR (FIRESTORE)</h4>
+  <input type="text" id="newKeyNote" placeholder="Customer Name / Note (e.g. Kasun - VIP)">
+  <select id="newKeyPrefix">
+   <option value="SHAN">Prefix: SHAN-XXXX-XXXX-XXXX</option>
+   <option value="VIP">Prefix: VIP-XXXX-XXXX-XXXX</option>
+   <option value="PRO">Prefix: PRO-XXXX-XXXX-XXXX</option>
+  </select>
+  <select id="newKeyDuration">
+   <option value="1">1 Day Access</option>
+   <option value="7">7 Days Access</option>
+   <option value="30" selected>30 Days Access</option>
+   <option value="lifetime">Lifetime Access</option>
+  </select>
+  <label class="check-row" for="newKeyDeviceLock">
+   <input type="checkbox" id="newKeyDeviceLock" checked>
+   <span>🔒 Enable Device Lock (1 Key = 1 Device)</span>
+  </label>
+  <button type="button" class="action" id="generateKeyBtn" onclick="generateNewKey()">GENERATE &amp; SAVE KEY ⚡</button>
+
+  <div id="latestKeyBox" style="display:none;margin-top:12px;padding:12px;background:#080f25;border:1px solid #73ffbd;border-radius:10px">
+   <div class="small" style="color:#73ffbd;margin-bottom:4px">NEW KEY SAVED:</div>
+   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px">
+    <span class="key-code" id="latestKeyText"></span>
+    <button type="button" class="mini-btn success" onclick="copyText(document.getElementById('latestKeyText').textContent)">COPY</button>
+   </div>
+  </div>
+ </section>
+
+ <!-- MANAGE GENERATED KEYS CARD -->
+ <section class="card">
+  <h4>📋 MANAGE CLOUD KEYS</h4>
+  <div class="stats-grid">
+   <div class="stat-box">
+    <div class="stat-num" id="statTotal">0</div>
+    <div class="stat-label">TOTAL KEYS</div>
+   </div>
+   <div class="stat-box">
+    <div class="stat-num" id="statActive" style="color:#73ffbd">0</div>
+    <div class="stat-label">ACTIVE</div>
+   </div>
+   <div class="stat-box">
+    <div class="stat-num" id="statInactive" style="color:#ff6b95">0</div>
+    <div class="stat-label">EXPIRED/REVOKED</div>
+   </div>
+  </div>
+  <input type="text" id="keySearchInput" placeholder="🔍 Search by key, customer name, or device ID..." oninput="renderKeysList()">
+  <div id="keysList"></div>
+ </section>
+
+ <!-- ADMIN SECURITY SETTINGS CARD -->
+ <section class="card">
+  <h4>🔐 ADMIN SECURITY SETTINGS (config/admin)</h4>
+  <p>Update the Administrator password stored in Firestore / local storage.</p>
+  <input type="password" id="newAdminPassInput" placeholder="Enter new password (min 4 characters)">
+  <button type="button" class="action secondary" id="updatePassBtn" onclick="saveNewAdminPass()">UPDATE ADMIN PASSWORD</button>
+ </section>
+</section>
+
+<!-- 3. CUSTOMER DASHBOARD (SHAN STORE ULTIMATE) -->
+<section id="dashboard" style="display:none">
+ <!-- ADMIN PREVIEW RETURN BAR -->
+ <div id="adminPreviewBanner" style="display:none;background:#2a1647;border:1px solid #b69aff;border-radius:12px;padding:12px;margin-bottom:14px;justify-content:space-between;align-items:center;gap:10px">
+  <span style="font-size:11px;color:#b69aff;font-weight:bold">👁️ ADMIN PREVIEW MODE</span>
+  <button type="button" class="mini-btn" style="background:#7255dc" onclick="toggleAdminPreview(false)">← BACK TO ADMIN</button>
+ </div>
+
+ <section class="hero">
+  <div class="status" id="licenseStatusBadge">● PREMIUM PACK ACTIVE</div>
+  <h2>OPTIMIZER CONTROL</h2>
+  <p id="welcomeUserText">Welcome to SHAN STORE Ultimate Gaming Center.</p>
+  <div class="small" id="expiryCountdownText" style="color:#73ffbd;margin-top:6px"></div>
+  <div class="small" id="deviceBindText" style="color:#b69aff;margin-top:3px"></div>
+ </section>
+
+ <h3>⚡ OPTIMIZER FEATURES</h3>
+ <section class="grid" id="features"></section>
+
+ <section class="card">
+  <h4>🌐 DNS PROFILE OPTIMIZER</h4>
+  <p>Cloudflare DNS over HTTPS Profile for iOS.</p>
+  <div class="status">● DNS: 1.1.1.1</div>
+  <button type="button" class="action" onclick="downloadDNS()">DOWNLOAD DNS PROFILE</button>
+  <button type="button" class="action secondary" onclick="showDNS()">DNS INSTALL GUIDE</button>
+  <div id="dnsInfo">
+   <h4>📱 HOW TO INSTALL</h4>
+   <p>1. Download the DNS profile.</p>
+   <p>2. Open iPhone Settings.</p>
+   <p>3. Tap Profile Downloaded if shown.</p>
+   <p>4. Tap Install and follow instructions.</p>
+   <p>5. Manage it under General → VPN &amp; Device Management.</p>
+   <p>DNS does not guarantee lower ping or improve aim.</p>
+  </div>
+ </section>
+
+ <section class="card">
+  <h4>📱 SELECT YOUR IPHONE DEVICE</h4>
+  <select id="device" onchange="showSensitivity()">
+   <option value="">SELECT IPHONE DEVICE</option>
+   <option>iPhone 7</option><option>iPhone 7 Plus</option>
+   <option>iPhone 8</option><option>iPhone 8 Plus</option>
+   <option>iPhone X</option><option>iPhone XR</option>
+   <option>iPhone XS</option><option>iPhone XS Max</option>
+   <option>iPhone 11</option><option>iPhone 11 Pro</option><option>iPhone 11 Pro Max</option>
+   <option>iPhone SE 2nd Gen</option>
+   <option>iPhone 12 mini</option><option>iPhone 12</option><option>iPhone 12 Pro</option><option>iPhone 12 Pro Max</option>
+   <option>iPhone 13 mini</option><option>iPhone 13</option><option>iPhone 13 Pro</option><option>iPhone 13 Pro Max</option>
+   <option>iPhone SE 3rd Gen</option>
+   <option>iPhone 14</option><option>iPhone 14 Plus</option><option>iPhone 14 Pro</option><option>iPhone 14 Pro Max</option>
+   <option>iPhone 15</option><option>iPhone 15 Plus</option><option>iPhone 15 Pro</option><option>iPhone 15 Pro Max</option>
+   <option>iPhone 16</option><option>iPhone 16 Plus</option><option>iPhone 16 Pro</option><option>iPhone 16 Pro Max</option>
+   <option>iPhone 17</option><option>iPhone 17 Air</option><option>iPhone 17 Pro</option><option>iPhone 17 Pro Max</option>
+   <option>iPhone 18</option><option>iPhone 18 Pro</option><option>iPhone 18 Pro Max</option>
+  </select>
+
+  <!-- AUTO SENSITIVITY SETTINGS -->
+  <div class="sensitivity" id="sensitivityCard">
+   <h4>🎯 YOUR SENSITIVITY SETTINGS</h4>
+   <p id="sensitivityDevice"></p>
+   <div id="sensitivityValues"></div>
+   <button type="button" class="action" onclick="copySensitivity()">COPY SENSITIVITY</button>
+   <p class="small">Suggested starter settings. Adjust in-game to your preference.</p>
+  </div>
+
+  <h4>🎮 SELECT GAME VERSION</h4>
+  <select id="game">
+   <option value="">SELECT GAME VERSION</option>
+   <option value="normal">FREE FIRE NORMAL</option>
+   <option value="max">FREE FIRE MAX</option>
+  </select>
+  <button type="button" class="action" onclick="openGame()">OPEN SELECTED GAME 🚀</button>
+  <p id="gameStatus"></p>
+ </section>
+</section>
+</main>
+
+<footer id="footerStatus">SHAN STORE © 2026 • FIRESTORE CLOUD CONNECTED</footer>
+<div class="toast" id="toastMsg"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.0/firebase-app.js";
+import {
+ getFirestore,
+ collection,
+ doc,
+ getDoc,
+ getDocs,
+ setDoc,
+ updateDoc,
+ deleteDoc,
+ onSnapshot
+} from "https://www.gstatic.com/firebasejs/13.5.0/firebase-firestore.js";
+
+/* FIREBASE INITIALIZATION FOR SHAN STORE */
+const firebaseConfig = {
+ apiKey: "AIzaSyBhgGsNnNxgjBqDlJWMsjfDVkrJgvYz_KU",
+ authDomain: "shan-store-5b32c.firebaseapp.com",
+ projectId: "shan-store-5b32c",
+ storageBucket: "shan-store-5b32c.firebasestorage.app",
+ messagingSenderId: "852271812195",
+ appId: "1:852271812195:web:c6238792564978c188b256",
+ measurementId: "G-EWP7PK7HNR"
+};
+
+let db = null;
+let keysCol = null;
+let adminConfigRef = null;
+let cloudAvailable = false;
+
+try{
+ const app = initializeApp(firebaseConfig);
+ db = getFirestore(app);
+ keysCol = collection(db, "keys");
+ adminConfigRef = doc(db, "config", "admin");
+}catch(e){
+ cloudAvailable = false;
+}
+
+/* STORAGE & DEFAULT CONSTANTS */
+const STORAGE_SESSION = "shan_store_session_v1";
+const STORAGE_DEVICE_ID = "shan_store_device_id_v1";
+const STORAGE_TOGGLES = "shan_store_toggles_v1";
+const STORAGE_LOCAL_KEYS = "shan_store_local_keys_v1";
+const STORAGE_LOCAL_ADMIN_PASS = "shan_store_local_admin_pass_v1";
+const DEMO_KEY_CODE = "SHAN-DEMO-2026";
+const DEFAULT_ADMIN_PASS = "SHAN2026";
+
+let cachedKeys = [];
+let cachedAdminPass = localStorage.getItem(STORAGE_LOCAL_ADMIN_PASS) || DEFAULT_ADMIN_PASS;
+let unsubscribeKeys = null;
+let isAdminPreviewing = false;
+let expiryInterval = null;
+
+function getDefaultDemoKey(){
+ return {
+  code: DEMO_KEY_CODE,
+  note: "Demo VIP Member",
+  durationLabel: "30 Days",
+  expiresAt: Date.now() + (30 * 24 * 60 * 60 * 1000),
+  revoked: false,
+  deviceLockEnabled: false,
+  boundDeviceId: null,
+  createdAt: Date.now()
+ };
+}
+
+function loadLocalKeys(){
+ try{
+  const raw = JSON.parse(localStorage.getItem(STORAGE_LOCAL_KEYS));
+  if(Array.isArray(raw) && raw.length) return raw;
+ }catch(e){}
+ const seed = [getDefaultDemoKey()];
+ saveLocalKeys(seed);
+ return seed;
+}
+
+function saveLocalKeys(list){
+ try{
+  localStorage.setItem(STORAGE_LOCAL_KEYS, JSON.stringify(list));
+ }catch(e){}
+}
+
+function isOfflineError(err){
+ const msg = String((err && err.message) || "").toLowerCase();
+ const code = String((err && err.code) || "").toLowerCase();
+ return code.includes("unavailable") || msg.includes("offline") || msg.includes("network") || !db;
+}
+
+function updateModeBadges(isCloud){
+ document.getElementById("portalModeBadge").textContent = isCloud
+  ? "● FIRESTORE CLOUD ACCESS PORTAL"
+  : "● LOCAL FALLBACK MODE (OFFLINE/PREVIEW)";
+ document.getElementById("adminSessionBadge").textContent = isCloud
+  ? "● FIRESTORE ADMIN SESSION ACTIVE"
+  : "● LOCAL ADMIN SESSION ACTIVE";
+ document.getElementById("footerStatus").textContent = isCloud
+  ? "SHAN STORE © 2026 • FIRESTORE CLOUD CONNECTED"
+  : "SHAN STORE © 2026 • LOCAL FALLBACK ACTIVE";
+}
+
+function enableLocalFallback(reasonText){
+ cloudAvailable = false;
+ if(!cachedKeys.length){
+  cachedKeys = loadLocalKeys();
+ }
+ updateModeBadges(false);
+ setErrorBanner(reasonText || "Preview/Offline mode active: Local storage fallback enabled so login & keys work smoothly.");
+}
+
+function getDeviceId(){
+ let devId = localStorage.getItem(STORAGE_DEVICE_ID);
+ if(!devId){
+  const rand = (typeof crypto !== "undefined" && crypto.randomUUID)
+   ? crypto.randomUUID().slice(0, 8).toUpperCase()
+   : Math.random().toString(36).substring(2, 10).toUpperCase();
+  devId = "DEV-" + rand;
+  localStorage.setItem(STORAGE_DEVICE_ID, devId);
+ }
+ return devId;
+}
+
+function setLoading(isLoading, text){
+ const banner = document.getElementById("globalLoading");
+ if(text) banner.textContent = text;
+ banner.style.display = isLoading ? "block" : "none";
+}
+
+function setErrorBanner(msg){
+ const banner = document.getElementById("globalError");
+ if(!msg){
+  banner.style.display = "none";
+  banner.textContent = "";
+  return;
+ }
+ banner.textContent = msg;
+ banner.style.display = "block";
+}
+
+function formatFirestoreError(err, fallback){
+ const code = err && err.code ? ` [${err.code}]` : "";
+ return `${fallback}${code}: ${err && err.message ? err.message : "Network/Firestore error"}`;
+}
+
+/* SEED DEFAULT FIRESTORE DOCUMENTS IF MISSING */
+async function ensureSeedData(){
+ if(!db){
+  enableLocalFallback();
+  return;
+ }
+ try{
+  const adminSnap = await getDoc(adminConfigRef);
+  if(!adminSnap.exists()){
+   await setDoc(adminConfigRef, {
+    password: cachedAdminPass,
+    updatedAt: Date.now()
+   });
+  }else if(adminSnap.data()?.password){
+   cachedAdminPass = String(adminSnap.data().password);
+   localStorage.setItem(STORAGE_LOCAL_ADMIN_PASS, cachedAdminPass);
+  }
+
+  const demoRef = doc(db, "keys", DEMO_KEY_CODE);
+  const demoSnap = await getDoc(demoRef);
+  if(!demoSnap.exists()){
+   await setDoc(demoRef, getDefaultDemoKey());
+  }
+  cloudAvailable = true;
+  updateModeBadges(true);
+  setErrorBanner("");
+ }catch(err){
+  if(isOfflineError(err)){
+   enableLocalFallback("Firestore is offline/blocked in preview — switched to Local Mode automatically.");
+  }else{
+   setErrorBanner(formatFirestoreError(err, "Firestore Seed/Read Error"));
+  }
+ }
+}
+
+/* REALTIME FIRESTORE KEYS LISTENER */
+function startKeysRealtimeListener(){
+ if(!db) return;
+ if(unsubscribeKeys){
+  unsubscribeKeys();
+  unsubscribeKeys = null;
+ }
+ unsubscribeKeys = onSnapshot(
+  keysCol,
+  (snapshot) => {
+   cloudAvailable = true;
+   updateModeBadges(true);
+   setErrorBanner("");
+   const list = [];
+   snapshot.forEach((docSnap) => {
+    const data = docSnap.data() || {};
+    list.push({
+     code: (data.code || docSnap.id).toUpperCase(),
+     note: data.note || "VIP Customer",
+     durationLabel: data.durationLabel || "Custom",
+     expiresAt: data.expiresAt ?? null,
+     revoked: !!data.revoked,
+     deviceLockEnabled: !!data.deviceLockEnabled,
+     boundDeviceId: data.boundDeviceId || null,
+     createdAt: data.createdAt || 0
+    });
+   });
+   list.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+   cachedKeys = list;
+   saveLocalKeys(list);
+
+   let session = null;
+   try{ session = JSON.parse(localStorage.getItem(STORAGE_SESSION)); }catch(e){}
+   if(session?.role === "admin" && !isAdminPreviewing){
+    renderKeysList();
+   }else if(session?.role === "customer"){
+    syncCustomerSessionWithKey(session.key);
+   }
+  },
+  (err) => {
+   if(isOfflineError(err)){
+    enableLocalFallback("Firestore connection offline — Local Mode active.");
+   }else{
+    setErrorBanner(formatFirestoreError(err, "Firestore Realtime Listener Error"));
+   }
+  }
+ );
+}
+
+/* AUTHENTICATION PORTAL HANDLERS */
+window.switchAuthTab = function(tab){
+ const isCustomer = tab === "customer";
+ document.getElementById("tabCustomer").classList.toggle("active", isCustomer);
+ document.getElementById("tabAdmin").classList.toggle("active", !isCustomer);
+ document.getElementById("customerLoginForm").style.display = isCustomer ? "block" : "none";
+ document.getElementById("adminLoginForm").style.display = isCustomer ? "none" : "block";
+};
+
+window.fillDemoKey = function(){
+ document.getElementById("customerKeyInput").value = DEMO_KEY_CODE;
+ showToast("Demo Key filled! Click ACTIVATE & LOGIN.");
+};
+
+window.loginCustomer = async function(e){
+ e.preventDefault();
+ const input = document.getElementById("customerKeyInput");
+ const btn = document.getElementById("customerLoginBtn");
+ const code = input.value.trim().toUpperCase();
+
+ if(!code){
+  showToast("⚠️ Please enter a License Key.");
+  return;
+ }
+
+ btn.disabled = true;
+ setLoading(true, "⏳ Verifying License Key...");
+
+ try{
+  let keyData = null;
+  let useLocal = !cloudAvailable || !db;
+
+  if(!useLocal){
+   try{
+    const keyRef = doc(db, "keys", code);
+    const snap = await getDoc(keyRef);
+    if(snap.exists()){
+     keyData = snap.data() || {};
+    }else{
+     const localMatch = loadLocalKeys().find(k => k.code === code);
+     if(localMatch) keyData = localMatch;
+    }
+   }catch(err){
+    if(isOfflineError(err)){
+     useLocal = true;
+     enableLocalFallback();
+    }else{
+     throw err;
+    }
+   }
+  }
+
+  if(useLocal){
+   const list = loadLocalKeys();
+   keyData = list.find(k => k.code === code) || null;
+  }
+
+  if(!keyData){
+   showToast("❌ Invalid License Key!");
+   return;
+  }
+
+  if(keyData.revoked){
+   showToast("🚫 This License Key has been revoked by Admin.");
+   return;
+  }
+
+  if(keyData.expiresAt && Date.now() > keyData.expiresAt){
+   showToast("⏳ This License Key has expired.");
+   return;
+  }
+
+  const currentDeviceId = getDeviceId();
+  let boundDeviceId = keyData.boundDeviceId || null;
+
+  if(keyData.deviceLockEnabled){
+   if(!boundDeviceId){
+    boundDeviceId = currentDeviceId;
+    if(!useLocal && cloudAvailable){
+     await updateDoc(doc(db, "keys", code), {
+      boundDeviceId: currentDeviceId,
+      boundAt: Date.now()
+     });
+    }
+    const updatedList = loadLocalKeys().map(k => k.code === code ? { ...k, boundDeviceId: currentDeviceId } : k);
+    saveLocalKeys(updatedList);
+    cachedKeys = updatedList;
+    showToast("🔒 Key locked to this device (" + currentDeviceId + ")!");
+   }else if(boundDeviceId !== currentDeviceId){
+    showToast("🔒 Device Lock active! This key is locked to another device.");
+    return;
+   }
+  }
+
+  localStorage.setItem(STORAGE_SESSION, JSON.stringify({
+   role: "customer",
+   key: code,
+   deviceId: currentDeviceId
+  }));
+  input.value = "";
+  showToast("✅ License active! Welcome to SHAN STORE.");
+  renderAppState();
+ }catch(err){
+  const msg = formatFirestoreError(err, "Login failed");
+  setErrorBanner(msg);
+  showToast("❌ " + msg);
+ }finally{
+  btn.disabled = false;
+  setLoading(false);
+ }
+};
+
+window.loginAdmin = async function(e){
+ e.preventDefault();
+ const passInput = document.getElementById("adminPassInput");
+ const btn = document.getElementById("adminLoginBtn");
+ const pass = passInput.value;
+
+ if(!pass){
+  showToast("⚠️ Please enter the Admin Password.");
+  return;
+ }
+
+ btn.disabled = true;
+ setLoading(true, "⏳ Verifying Admin Password...");
+
+ try{
+  let expectedPass = cachedAdminPass || localStorage.getItem(STORAGE_LOCAL_ADMIN_PASS) || DEFAULT_ADMIN_PASS;
+
+  if(cloudAvailable && db){
+   try{
+    const snap = await getDoc(adminConfigRef);
+    if(snap.exists() && snap.data()?.password){
+     expectedPass = String(snap.data().password);
+     cachedAdminPass = expectedPass;
+     localStorage.setItem(STORAGE_LOCAL_ADMIN_PASS, expectedPass);
+    }
+   }catch(err){
+    if(isOfflineError(err)){
+     enableLocalFallback();
+    }else{
+     throw err;
+    }
+   }
+  }
+
+  if(pass === expectedPass){
+   if(!cachedKeys.length){
+    cachedKeys = loadLocalKeys();
+   }
+   localStorage.setItem(STORAGE_SESSION, JSON.stringify({ role: "admin" }));
+   passInput.value = "";
+   isAdminPreviewing = false;
+   showToast("🛡️ Admin Panel opened successfully!");
+   renderAppState();
+  }else{
+   showToast("❌ Incorrect Admin Password!");
+  }
+ }catch(err){
+  const msg = formatFirestoreError(err, "Admin login error");
+  setErrorBanner(msg);
+  showToast("❌ " + msg);
+ }finally{
+  btn.disabled = false;
+  setLoading(false);
+ }
+};
+
+window.logout = function(){
+ localStorage.removeItem(STORAGE_SESSION);
+ isAdminPreviewing = false;
+ if(expiryInterval) clearInterval(expiryInterval);
+ showToast("Logged out successfully.");
+ renderAppState();
+};
+
+window.toggleAdminPreview = function(showCustomer){
+ isAdminPreviewing = showCustomer;
+ renderAppState();
+};
+
+function syncCustomerSessionWithKey(code){
+ const upper = (code || "").toUpperCase();
+ const found = cachedKeys.find(k => k.code === upper);
+ const devId = getDeviceId();
+
+ if(!found || found.revoked || (found.expiresAt && Date.now() > found.expiresAt)){
+  localStorage.removeItem(STORAGE_SESSION);
+  renderAppState();
+  showToast("⚠️ Session ended: Key has been revoked or expired.");
+  return;
+ }
+
+ if(found.deviceLockEnabled && found.boundDeviceId && found.boundDeviceId !== devId){
+  localStorage.removeItem(STORAGE_SESSION);
+  renderAppState();
+  showToast("🔒 Session ended: Device Lock mismatch.");
+  return;
+ }
+
+ renderCustomerHero(found);
+}
+
+function renderCustomerHero(found){
+ document.getElementById("licenseStatusBadge").textContent = "● VIP ACTIVE • " + found.code;
+ document.getElementById("welcomeUserText").textContent =
+  "Welcome" + (found.note ? ", " + found.note : "") + " to SHAN STORE Ultimate Gaming Center.";
+ document.getElementById("deviceBindText").textContent = found.deviceLockEnabled
+  ? "🔒 Device Lock: ON (" + (found.boundDeviceId || getDeviceId()) + ")"
+  : "🔓 Device Lock: OFF (Multi-device allowed)";
+
+ if(expiryInterval) clearInterval(expiryInterval);
+ const updateCountdown = () => {
+  const el = document.getElementById("expiryCountdownText");
+  if(!found.expiresAt){
+   el.textContent = "⏳ License Validity: LIFETIME ACCESS";
+   return;
+  }
+  const diff = found.expiresAt - Date.now();
+  if(diff <= 0){
+   renderAppState();
+   return;
+  }
+  const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+  const hrs = Math.floor((diff / (1000 * 60 * 60)) % 24);
+  const mins = Math.floor((diff / (1000 * 60)) % 60);
+  const expDate = new Date(found.expiresAt).toLocaleDateString();
+  el.textContent = `⏳ Expires: ${expDate} (${days}d ${hrs}h ${mins}m remaining)`;
+ };
+ updateCountdown();
+ expiryInterval = setInterval(updateCountdown, 30000);
+}
+
+function renderAppState(){
+ let session = null;
+ try{ session = JSON.parse(localStorage.getItem(STORAGE_SESSION)); }catch(e){}
+
+ const authSec = document.getElementById("authSection");
+ const adminSec = document.getElementById("adminSection");
+ const dashSec = document.getElementById("dashboard");
+ const logoutBtn = document.getElementById("logoutBtn");
+ const previewBanner = document.getElementById("adminPreviewBanner");
+
+ if(expiryInterval) clearInterval(expiryInterval);
+
+ if(!session){
+  authSec.style.display = "block";
+  adminSec.style.display = "none";
+  dashSec.style.display = "none";
+  logoutBtn.style.display = "none";
+  return;
+ }
+
+ logoutBtn.style.display = "inline-block";
+
+ if(session.role === "admin"){
+  if(!cachedKeys.length) cachedKeys = loadLocalKeys();
+  authSec.style.display = "none";
+  if(isAdminPreviewing){
+   adminSec.style.display = "none";
+   dashSec.style.display = "block";
+   previewBanner.style.display = "flex";
+   document.getElementById("licenseStatusBadge").textContent = "● ADMIN PREVIEW SESSION";
+   document.getElementById("welcomeUserText").textContent = "Previewing SHAN STORE Ultimate Gaming Center.";
+   document.getElementById("expiryCountdownText").textContent = "License: UNLIMITED (ADMIN MODE)";
+   document.getElementById("deviceBindText").textContent = "🛡️ Admin Preview Bypass Active";
+  }else{
+   adminSec.style.display = "block";
+   dashSec.style.display = "none";
+   renderKeysList();
+  }
+  return;
+ }
+
+ if(session.role === "customer"){
+  if(!cachedKeys.length) cachedKeys = loadLocalKeys();
+  const found = cachedKeys.find(k => k.code === (session.key || "").toUpperCase());
+  if(found){
+   if(found.revoked || (found.expiresAt && Date.now() > found.expiresAt)){
+    localStorage.removeItem(STORAGE_SESSION);
+    renderAppState();
+    showToast("⚠️ Session ended: Key has been revoked or expired.");
+    return;
+   }
+   authSec.style.display = "none";
+   adminSec.style.display = "none";
+   dashSec.style.display = "block";
+   previewBanner.style.display = "none";
+   renderCustomerHero(found);
+  }else{
+   authSec.style.display = "none";
+   adminSec.style.display = "none";
+   dashSec.style.display = "block";
+   previewBanner.style.display = "none";
+   document.getElementById("licenseStatusBadge").textContent = "● VERIFYING KEY • " + session.key;
+   document.getElementById("welcomeUserText").textContent = "Syncing license status...";
+   document.getElementById("expiryCountdownText").textContent = "";
+   document.getElementById("deviceBindText").textContent = "";
+  }
+ }
+}
+
+/* ADMIN KEY GENERATOR & MANAGEMENT */
+function randomSegment(){
+ const chars = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
+ let out = "";
+ for(let i = 0; i < 4; i++){
+  out += chars.charAt(Math.floor(Math.random() * chars.length));
+ }
+ return out;
+}
+
+window.generateNewKey = async function(){
+ const btn = document.getElementById("generateKeyBtn");
+ const note = document.getElementById("newKeyNote").value.trim();
+ const prefix = document.getElementById("newKeyPrefix").value || "SHAN";
+ const dur = document.getElementById("newKeyDuration").value;
+ const deviceLockEnabled = !!document.getElementById("newKeyDeviceLock").checked;
+ const code = `${prefix}-${randomSegment()}-${randomSegment()}-${randomSegment()}`;
+
+ let expiresAt = null;
+ let durationLabel = "Lifetime";
+ if(dur !== "lifetime"){
+  const days = parseInt(dur, 10);
+  expiresAt = Date.now() + (days * 24 * 60 * 60 * 1000);
+  durationLabel = days === 1 ? "1 Day" : days + " Days";
+ }
+
+ const newRecord = {
+  code,
+  note: note || "VIP Customer",
+  durationLabel,
+  expiresAt,
+  revoked: false,
+  deviceLockEnabled,
+  boundDeviceId: null,
+  createdAt: Date.now()
+ };
+
+ btn.disabled = true;
+ setLoading(true, "⏳ Saving new key...");
+
+ try{
+  if(cloudAvailable && db){
+   try{
+    await setDoc(doc(db, "keys", code), newRecord);
+   }catch(err){
+    if(isOfflineError(err)){
+     enableLocalFallback();
+    }else{
+     throw err;
+    }
+   }
+  }
+  const merged = [newRecord, ...cachedKeys.filter(k => k.code !== code)];
+  cachedKeys = merged;
+  saveLocalKeys(merged);
+  renderKeysList();
+
+  document.getElementById("newKeyNote").value = "";
+  document.getElementById("latestKeyText").textContent = code;
+  document.getElementById("latestKeyBox").style.display = "block";
+  showToast(cloudAvailable ? "✨ Key saved to Firestore!" : "✨ Key generated (Local Mode)!");
+ }catch(err){
+  const msg = formatFirestoreError(err, "Failed to save key");
+  setErrorBanner(msg);
+  showToast("❌ " + msg);
+ }finally{
+  btn.disabled = false;
+  setLoading(false);
+ }
+};
+
+window.renderKeysList = function(){
+ const keys = cachedKeys.length ? cachedKeys : loadLocalKeys();
+ const query = (document.getElementById("keySearchInput").value || "").trim().toLowerCase();
+
+ let activeCount = 0;
+ let inactiveCount = 0;
+ keys.forEach(k => {
+  const expired = k.expiresAt && Date.now() > k.expiresAt;
+  if(!k.revoked && !expired) activeCount++;
+  else inactiveCount++;
+ });
+
+ document.getElementById("statTotal").textContent = keys.length;
+ document.getElementById("statActive").textContent = activeCount;
+ document.getElementById("statInactive").textContent = inactiveCount;
+
+ const filtered = keys.filter(k =>
+  k.code.toLowerCase().includes(query) ||
+  (k.note && k.note.toLowerCase().includes(query)) ||
+  (k.boundDeviceId && k.boundDeviceId.toLowerCase().includes(query))
+ );
+
+ const list = document.getElementById("keysList");
+ if(!filtered.length){
+  list.innerHTML = '<p class="small" style="text-align:center;padding:12px">No matching keys found.</p>';
+  return;
+ }
+
+ list.innerHTML = filtered.map(k => {
+  const isExpired = k.expiresAt && Date.now() > k.expiresAt;
+  let badgeClass = "active";
+  let badgeText = "ACTIVE";
+  if(k.revoked){
+   badgeClass = "revoked";
+   badgeText = "REVOKED";
+  }else if(isExpired){
+   badgeClass = "expired";
+   badgeText = "EXPIRED";
+  }
+
+  const expText = k.expiresAt
+   ? "Expires: " + new Date(k.expiresAt).toLocaleString([], {year:'numeric',month:'short',day:'numeric',hour:'2-digit',minute:'2-digit'})
+   : "Expires: Never (Lifetime)";
+
+  const lockInfo = k.deviceLockEnabled
+   ? (k.boundDeviceId ? `🔒 Locked: ${escapeHtml(k.boundDeviceId)}` : "🔒 Lock Armed (Awaiting 1st Device)")
+   : "🔓 Device Lock Off";
+
+  const lockBadge = k.deviceLockEnabled
+   ? `<span class="badge locked">${k.boundDeviceId ? "BOUND" : "LOCK ON"}</span>`
+   : "";
+
+  return `
+   <div class="keyrow">
+    <div class="key-header">
+     <span class="key-code">${escapeHtml(k.code)}</span>
+     <div style="display:flex;gap:4px;flex-wrap:wrap">
+      ${lockBadge}
+      <span class="badge ${badgeClass}">${badgeText}</span>
+     </div>
+    </div>
+    <div class="small" style="color:#d0daf0;margin-bottom:2px">👤 ${escapeHtml(k.note || "Customer")} • ⏱️ ${escapeHtml(k.durationLabel)}</div>
+    <div class="small">${expText} • ${lockInfo}</div>
+    <div class="key-actions">
+     <button type="button" class="mini-btn secondary" onclick="copyText('${escapeHtml(k.code)}')">📋 COPY</button>
+     <button type="button" class="mini-btn ${k.revoked ? 'success' : 'secondary'}" onclick="toggleRevokeByCode('${escapeHtml(k.code)}')">${k.revoked ? '✅ ACTIVATE' : '🚫 REVOKE'}</button>
+     <button type="button" class="mini-btn secondary" onclick="resetDeviceLockByCode('${escapeHtml(k.code)}')">🔓 RESET LOCK</button>
+     <button type="button" class="mini-btn danger" onclick="deleteKeyByCode('${escapeHtml(k.code)}')">🗑️ DELETE</button>
+    </div>
+   </div>
+  `;
+ }).join("");
+};
+
+window.toggleRevokeByCode = async function(code){
+ const target = cachedKeys.find(k => k.code === code);
+ if(!target) return;
+ const nextRevoked = !target.revoked;
+ setLoading(true, "⏳ Updating key status...");
+ try{
+  if(cloudAvailable && db){
+   try{
+    await updateDoc(doc(db, "keys", code), { revoked: nextRevoked });
+   }catch(err){
+    if(isOfflineError(err)) enableLocalFallback();
+    else throw err;
+   }
+  }
+  cachedKeys = cachedKeys.map(k => k.code === code ? { ...k, revoked: nextRevoked } : k);
+  saveLocalKeys(cachedKeys);
+  renderKeysList();
+  showToast(nextRevoked ? "🚫 Key revoked." : "✅ Key activated.");
+ }catch(err){
+  const msg = formatFirestoreError(err, "Status update failed");
+  setErrorBanner(msg);
+  showToast("❌ " + msg);
+ }finally{
+  setLoading(false);
+ }
+};
+
+window.resetDeviceLockByCode = async function(code){
+ setLoading(true, "⏳ Resetting Device Lock...");
+ try{
+  if(cloudAvailable && db){
+   try{
+    await updateDoc(doc(db, "keys", code), { boundDeviceId: null });
+   }catch(err){
+    if(isOfflineError(err)) enableLocalFallback();
+    else throw err;
+   }
+  }
+  cachedKeys = cachedKeys.map(k => k.code === code ? { ...k, boundDeviceId: null } : k);
+  saveLocalKeys(cachedKeys);
+  renderKeysList();
+  showToast("🔓 Device Lock reset! Can now be bound to a new device.");
+ }catch(err){
+  const msg = formatFirestoreError(err, "Reset lock failed");
+  setErrorBanner(msg);
+  showToast("❌ " + msg);
+ }finally{
+  setLoading(false);
+ }
+};
+
+window.deleteKeyByCode = async function(code){
+ setLoading(true, "⏳ Deleting key...");
+ try{
+  if(cloudAvailable && db){
+   try{
+    await deleteDoc(doc(db, "keys", code));
+   }catch(err){
+    if(isOfflineError(err)) enableLocalFallback();
+    else throw err;
+   }
+  }
+  cachedKeys = cachedKeys.filter(k => k.code !== code);
+  saveLocalKeys(cachedKeys);
+  renderKeysList();
+  showToast("🗑️ Key deleted: " + code);
+ }catch(err){
+  const msg = formatFirestoreError(err, "Delete failed");
+  setErrorBanner(msg);
+  showToast("❌ " + msg);
+ }finally{
+  setLoading(false);
+ }
+};
+
+window.saveNewAdminPass = async function(){
+ const input = document.getElementById("newAdminPassInput");
+ const btn = document.getElementById("updatePassBtn");
+ const val = input.value.trim();
+ if(val.length < 4){
+  showToast("⚠️ Password must be at least 4 characters.");
+  return;
+ }
+ btn.disabled = true;
+ setLoading(true, "⏳ Updating Admin Password...");
+ try{
+  if(cloudAvailable && db){
+   try{
+    await setDoc(adminConfigRef, {
+     password: val,
+     updatedAt: Date.now()
+    }, { merge: true });
+   }catch(err){
+    if(isOfflineError(err)) enableLocalFallback();
+    else throw err;
+   }
+  }
+  cachedAdminPass = val;
+  localStorage.setItem(STORAGE_LOCAL_ADMIN_PASS, val);
+  input.value = "";
+  showToast("✅ Admin Password updated successfully!");
+ }catch(err){
+  const msg = formatFirestoreError(err, "Password update failed");
+  setErrorBanner(msg);
+  showToast("❌ " + msg);
+ }finally{
+  btn.disabled = false;
+  setLoading(false);
+ }
+};
+
+function escapeHtml(str){
+ return String(str).replace(/[&<>"']/g, m => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
+}
+
+/* OPTIMIZER FEATURE TOGGLE CARDS & PRACTICAL iOS GAMING TIPS */
+const items=[
+ ["🚀","FPS BOOST","Performance setup guide","iOS Tip: Turn off Low Power Mode, close heavy background apps, and keep iPhone cool so thermal throttling doesn't drop frame rates during intense fights."],
+ ["🎯","AIM DRAG","Aim drag practice guide","iOS Tip: Use a clean, dry screen or low-friction matte protector, and practice smooth upward thumb drags from chest level rather than jerky flicks."],
+ ["⚡","AIM BOOST","Aim training guide","iOS Tip: Warm up 5–10 minutes in Training Ground with consistent HUD button placement and steady swipe speed before ranked matches."],
+ ["🔥","AIM NECK","Headshot practice guide","iOS Tip: Align your crosshair around upper-chest/neck height before scoping or dragging so upward drag reaches the head cleanly."],
+ ["📱","SENSITIVITY","Sensitivity settings guide","iOS Tip: Enable Reduce Motion (Settings → Accessibility → Motion) and test starter sensitivity presets in small +3/-3 increments."],
+ ["🌐","PING OPTIMIZER","Network optimization guide","iOS Tip: Prefer a stable 5GHz Wi-Fi or strong cellular signal, disable background iCloud sync/downloads while playing, and use the DNS profile."],
+ ["🏆","HEADSHOT MODE","Accuracy training guide","iOS Tip: Pair controlled tap/burst firing at medium range with consistent drag distance instead of holding full-auto spray across long distances."],
+ ["🎮","GAME MODE","Gaming setup guide","iOS Tip: Turn on Do Not Disturb / Focus during matches so incoming calls or banner notifications don't interrupt touch input."]
+];
+let savedToggles = {};
+try{ savedToggles = JSON.parse(localStorage.getItem(STORAGE_TOGGLES)) || {}; }catch(e){}
+
+const area=document.getElementById("features");
+items.forEach((item,index)=>{
+ const isOn = !!savedToggles[index];
+ const card=document.createElement("div");
+ card.className="card";
+ card.innerHTML="<h4>"+item[0]+" "+item[1]+"</h4><p>"+item[2]+
+ '<div class="switchrow"><span class="state" id="state'+index+
+ '">'+(isOn?"ON":"OFF")+'</span><button class="switch'+(isOn?" on":"")+'" id="switch'+index+
+ '" aria-pressed="'+isOn+'" type="button"></button></div>'+
+ '<div class="tip-box'+(isOn?" show":"")+'" id="tip'+index+'">'+item[3]+'</div>';
+ area.appendChild(card);
+ const btn=document.getElementById("switch"+index);
+ btn.onclick=()=>{
+  const active=btn.classList.toggle("on");
+  btn.setAttribute("aria-pressed",String(active));
+  document.getElementById("state"+index).textContent=active?"ON":"OFF";
+  document.getElementById("tip"+index).classList.toggle("show",active);
+  savedToggles[index] = active;
+  localStorage.setItem(STORAGE_TOGGLES, JSON.stringify(savedToggles));
+ };
+});
+
+/* DEVICE SENSITIVITY PRESETS */
+const sensitivityNames=[
+ "GENERAL",
+ "RED DOT",
+ "2X SCOPE",
+ "4X SCOPE",
+ "SNIPER SCOPE",
+ "FREE LOOK"
+];
+const sensitivityPresets={
+ "iPhone 7":[180,175,170,160,85,140],
+ "iPhone 7 Plus":[180,175,170,160,85,140],
+ "iPhone 8":[180,175,170,160,85,140],
+ "iPhone 8 Plus":[180,175,170,160,85,140],
+ "iPhone X":[185,180,175,165,85,145],
+ "iPhone XR":[185,180,175,165,85,145],
+ "iPhone XS":[185,180,175,165,85,145],
+ "iPhone XS Max":[185,180,175,165,85,145],
+ "iPhone 11":[185,180,175,165,90,145],
+ "iPhone 11 Pro":[185,180,175,165,90,145],
+ "iPhone 11 Pro Max":[185,180,175,165,90,145],
+ "iPhone SE 2nd Gen":[185,180,175,165,90,145],
+ "iPhone 12 mini":[190,185,180,170,90,150],
+ "iPhone 12":[190,185,180,170,90,150],
+ "iPhone 12 Pro":[190,185,180,170,90,150],
+ "iPhone 12 Pro Max":[190,185,180,170,90,150],
+ "iPhone 13 mini":[190,185,180,170,90,150],
+ "iPhone 13":[190,185,180,170,90,150],
+ "iPhone 13 Pro":[190,185,180,170,90,150],
+ "iPhone 13 Pro Max":[190,185,180,170,90,150],
+ "iPhone SE 3rd Gen":[190,185,180,170,90,150],
+ "iPhone 14":[190,185,180,170,90,150],
+ "iPhone 14 Plus":[190,185,180,170,90,150],
+ "iPhone 14 Pro":[190,185,180,170,90,150],
+ "iPhone 14 Pro Max":[190,185,180,170,90,150],
+ "iPhone 15":[195,190,185,175,95,155],
+ "iPhone 15 Plus":[195,190,185,175,95,155],
+ "iPhone 15 Pro":[195,190,185,175,95,155],
+ "iPhone 15 Pro Max":[195,190,185,175,95,155],
+ "iPhone 16":[195,190,185,175,95,155],
+ "iPhone 16 Plus":[195,190,185,175,95,155],
+ "iPhone 16 Pro":[195,190,185,175,95,155],
+ "iPhone 16 Pro Max":[195,190,185,175,95,155],
+ "iPhone 17":[195,190,185,175,95,155],
+ "iPhone 17 Air":[195,190,185,175,95,155],
+ "iPhone 17 Pro":[195,190,185,175,95,155],
+ "iPhone 17 Pro Max":[195,190,185,175,95,155],
+ "iPhone 18":[195,190,185,175,95,155],
+ "iPhone 18 Pro":[195,190,185,175,95,155],
+ "iPhone 18 Pro Max":[195,190,185,175,95,155]
+};
+
+let currentSensitivity=[];
+
+function showToast(msg){
+ const t=document.getElementById("toastMsg");
+ t.textContent=msg;
+ t.style.display="block";
+ clearTimeout(t._timer);
+ t._timer=setTimeout(()=>{t.style.display="none";},3200);
+}
+
+window.showSensitivity = function(){
+ const device=document.getElementById("device").value;
+ const card=document.getElementById("sensitivityCard");
+ const values=document.getElementById("sensitivityValues");
+ if(!device){
+  card.style.display="none";
+  currentSensitivity=[];
+  return;
+ }
+ const preset=sensitivityPresets[device]||[190,185,180,170,90,150];
+ currentSensitivity=preset;
+ document.getElementById("sensitivityDevice").textContent=
+  device+" RECOMMENDED STARTER PRESET";
+ values.innerHTML=sensitivityNames.map((name,i)=>
+  '<div class="sensitivity-row"><span>'+name+
+  '</span><b>'+preset[i]+'</b></div>'
+ ).join("");
+ card.style.display="block";
+};
+
+window.copyText = function(text){
+ const ta=document.createElement("textarea");
+ ta.value=text;
+ document.body.appendChild(ta);
+ ta.select();
+ try{
+  document.execCommand("copy");
+  showToast("Copied: " + text);
+ }catch(e){
+  showToast(text);
+ }
+ document.body.removeChild(ta);
+};
+
+window.copySensitivity = function(){
+ if(!currentSensitivity.length)return;
+ const text=sensitivityNames.map((name,i)=>
+  name+": "+currentSensitivity[i]
+ ).join("\n");
+ const ta=document.createElement("textarea");
+ ta.value=text;
+ document.body.appendChild(ta);
+ ta.select();
+ try{
+  document.execCommand("copy");
+  showToast("Sensitivity copied to clipboard!");
+ }catch(e){
+  showToast(text);
+ }
+ document.body.removeChild(ta);
+};
+
+/* DNS GUIDE & PROFILE DOWNLOAD */
+window.showDNS = function(){
+ const box=document.getElementById("dnsInfo");
+ box.style.display=box.style.display==="block"?"none":"block";
+};
+
+window.openGame = function(){
+ const device=document.getElementById("device").value;
+ const game=document.getElementById("game").value;
+ const status=document.getElementById("gameStatus");
+ if(!device){
+  status.textContent="Please select your iPhone.";
+  return;
+ }
+ if(!game){
+  status.textContent="Please select a game.";
+  return;
+ }
+ status.textContent=device+" selected. Opening App Store page...";
+ const url=game==="normal"
+ ?"https://apps.apple.com/app/id1300146617"
+ :"https://apps.apple.com/app/id1480516829";
+ window.open(url,"_blank");
+};
+
+window.downloadDNS = function(){
+ const uuid=()=>crypto.randomUUID().toUpperCase();
+ const p=uuid(),q=uuid();
+ const xml=`<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0"><dict>
+<key>PayloadContent</key><array><dict>
+<key>PayloadType</key><string>com.apple.dnsSettings.managed</string>
+<key>PayloadVersion</key><integer>1</integer>
+<key>PayloadIdentifier</key><string>com.shanstore.cloudflare.dns</string>
+<key>PayloadUUID</key><string>${q}</string>
+<key>PayloadDisplayName</key><string>SHAN STORE Cloudflare DNS</string>
+<key>DNSSettings</key><dict>
+<key>DNSProtocol</key><string>HTTPS</string>
+<key>ServerURL</key><string>https://cloudflare-dns.com/dns-query</string>
+</dict></dict></array>
+<key>PayloadDescription</key><string>Cloudflare DNS over HTTPS configuration.</string>
+<key>PayloadDisplayName</key><string>SHAN STORE DNS PROFILE</string>
+<key>PayloadIdentifier</key><string>com.shanstore.dns.profile</string>
+<key>PayloadOrganization</key><string>SHAN STORE</string>
+<key>PayloadRemovalDisallowed</key><false/>
+<key>PayloadType</key><string>Configuration</string>
+<key>PayloadUUID</key><string>${p}</string>
+<key>PayloadVersion</key><integer>1</integer>
+</dict></plist>`;
+ const blob=new Blob([xml],{
+  type:"application/x-apple-aspen-config"
+ });
+ const url=URL.createObjectURL(blob);
+ const a=document.createElement("a");
+ a.href=url;
+ a.download="SHAN-STORE-DNS.mobileconfig";
+ document.body.appendChild(a);
+ a.click();
+ a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),10000);
+};
+
+/* BOOTSTRAP APPLICATION */
+(async function initApp(){
+ cachedKeys = loadLocalKeys();
+ renderAppState();
+ setLoading(true, "⏳ Connecting to Firestore (shan-store-5b32c)...");
+ await ensureSeedData();
+ if(cloudAvailable && db){
+  try{
+   const initialSnap = await getDocs(keysCol);
+   const initialList = [];
+   initialSnap.forEach((docSnap) => {
+    const d = docSnap.data() || {};
+    initialList.push({
+     code: (d.code || docSnap.id).toUpperCase(),
+     note: d.note || "VIP Customer",
+     durationLabel: d.durationLabel || "Custom",
+     expiresAt: d.expiresAt ?? null,
+     revoked: !!d.revoked,
+     deviceLockEnabled: !!d.deviceLockEnabled,
+     boundDeviceId: d.boundDeviceId || null,
+     createdAt: d.createdAt || 0
+    });
+   });
+   initialList.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+   cachedKeys = initialList;
+   saveLocalKeys(initialList);
+  }catch(err){
+   if(isOfflineError(err)){
+    enableLocalFallback();
+   }else{
+    setErrorBanner(formatFirestoreError(err, "Initial Firestore load failed"));
+   }
+  }
+  startKeysRealtimeListener();
+ }
+ setLoading(false);
+ renderAppState();
+})();
+</script>
+</body>
+</html>
